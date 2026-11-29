@@ -1,0 +1,1144 @@
+{
+  "name": "Ecommerce_Intelligence",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "dim_dates",
+        "columns": [
+          {
+            "name": "date_id",
+            "dataType": "dateTime",
+            "sourceColumn": "date_id",
+            "formatString": "yyyy-mm-dd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_short",
+            "dataType": "string",
+            "sourceColumn": "month_short",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week_of_year",
+            "dataType": "int64",
+            "sourceColumn": "week_of_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_of_month",
+            "dataType": "int64",
+            "sourceColumn": "day_of_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "sortByColumn": "date_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_dates",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"/dim_dates.csv\"),[Delimiter=\",\", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{ \"date_id\", type date }, { \"year\", Int64.Type }, { \"quarter\", Int64.Type }, { \"month\", Int64.Type }, { \"month_name\", type text }, { \"month_short\", type text }, { \"week_of_year\", Int64.Type }, { \"day_of_month\", Int64.Type }, { \"day_of_week\", Int64.Type }, { \"day_name\", type text }, { \"is_weekend\", Int64.Type }, { \"year_month\", type text }})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "dim_customers",
+        "columns": [
+          {
+            "name": "customer_unique_id",
+            "dataType": "string",
+            "sourceColumn": "customer_unique_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "first_order_timestamp",
+            "dataType": "dateTime",
+            "sourceColumn": "first_order_timestamp",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latest_order_timestamp",
+            "dataType": "dateTime",
+            "sourceColumn": "latest_order_timestamp",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_tenure_days",
+            "dataType": "double",
+            "sourceColumn": "customer_tenure_days",
+            "formatString": "#,0.0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "lifetime_orders_count",
+            "dataType": "int64",
+            "sourceColumn": "lifetime_orders_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lifetime_spend",
+            "dataType": "double",
+            "sourceColumn": "lifetime_spend",
+            "formatString": "\"R$\"\\ #,0.00",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_repeat_customer",
+            "dataType": "int64",
+            "sourceColumn": "is_repeat_customer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_city",
+            "dataType": "string",
+            "sourceColumn": "customer_city",
+            "summarizeBy": "none",
+            "dataCategory": "City"
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "summarizeBy": "none",
+            "dataCategory": "StateOrProvince"
+          },
+          {
+            "name": "zip_code_prefix",
+            "dataType": "int64",
+            "sourceColumn": "zip_code_prefix",
+            "summarizeBy": "none",
+            "dataCategory": "PostalCode"
+          },
+          {
+            "name": "latitude",
+            "dataType": "double",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none",
+            "dataCategory": "Latitude"
+          },
+          {
+            "name": "longitude",
+            "dataType": "double",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none",
+            "dataCategory": "Longitude"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"/dim_customers.csv\"),[Delimiter=\",\", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{ \"customer_unique_id\", type text }, { \"first_order_timestamp\", type datetime }, { \"latest_order_timestamp\", type datetime }, { \"customer_tenure_days\", type number }, { \"lifetime_orders_count\", Int64.Type }, { \"lifetime_spend\", type number }, { \"is_repeat_customer\", Int64.Type }, { \"customer_city\", type text }, { \"customer_state\", type text }, { \"zip_code_prefix\", Int64.Type }, { \"latitude\", type number }, { \"longitude\", type number }})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_products",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_category_name_pt",
+            "dataType": "string",
+            "sourceColumn": "product_category_name_pt",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_category_name_en",
+            "dataType": "string",
+            "sourceColumn": "product_category_name_en",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_weight_g",
+            "dataType": "int64",
+            "sourceColumn": "product_weight_g",
+            "formatString": "#,0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "product_length_cm",
+            "dataType": "int64",
+            "sourceColumn": "product_length_cm",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "product_height_cm",
+            "dataType": "int64",
+            "sourceColumn": "product_height_cm",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "product_width_cm",
+            "dataType": "int64",
+            "sourceColumn": "product_width_cm",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "product_volume_cm3",
+            "dataType": "double",
+            "sourceColumn": "product_volume_cm3",
+            "formatString": "#,0.0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "product_photos_qty",
+            "dataType": "int64",
+            "sourceColumn": "product_photos_qty",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "product_description_length",
+            "dataType": "int64",
+            "sourceColumn": "product_description_length",
+            "summarizeBy": "average"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_products",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"/dim_products.csv\"),[Delimiter=\",\", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{ \"product_id\", type text }, { \"product_category_name_pt\", type text }, { \"product_category_name_en\", type text }, { \"product_weight_g\", Int64.Type }, { \"product_length_cm\", Int64.Type }, { \"product_height_cm\", Int64.Type }, { \"product_width_cm\", Int64.Type }, { \"product_volume_cm3\", type number }, { \"product_photos_qty\", Int64.Type }, { \"product_description_length\", Int64.Type }})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_sellers",
+        "columns": [
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zip_code_prefix",
+            "dataType": "int64",
+            "sourceColumn": "zip_code_prefix",
+            "summarizeBy": "none",
+            "dataCategory": "PostalCode"
+          },
+          {
+            "name": "seller_city",
+            "dataType": "string",
+            "sourceColumn": "seller_city",
+            "summarizeBy": "none",
+            "dataCategory": "City"
+          },
+          {
+            "name": "seller_state",
+            "dataType": "string",
+            "sourceColumn": "seller_state",
+            "summarizeBy": "none",
+            "dataCategory": "StateOrProvince"
+          },
+          {
+            "name": "latitude",
+            "dataType": "double",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none",
+            "dataCategory": "Latitude"
+          },
+          {
+            "name": "longitude",
+            "dataType": "double",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none",
+            "dataCategory": "Longitude"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_sellers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"/dim_sellers.csv\"),[Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{ \"seller_id\", type text }, { \"zip_code_prefix\", Int64.Type }, { \"seller_city\", type text }, { \"seller_state\", type text }, { \"latitude\", type number }, { \"longitude\", type number }})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_geolocation",
+        "columns": [
+          {
+            "name": "zip_code_prefix",
+            "dataType": "int64",
+            "sourceColumn": "zip_code_prefix",
+            "summarizeBy": "none",
+            "dataCategory": "PostalCode"
+          },
+          {
+            "name": "latitude",
+            "dataType": "double",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none",
+            "dataCategory": "Latitude"
+          },
+          {
+            "name": "longitude",
+            "dataType": "double",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none",
+            "dataCategory": "Longitude"
+          },
+          {
+            "name": "canonical_city",
+            "dataType": "string",
+            "sourceColumn": "canonical_city",
+            "summarizeBy": "none",
+            "dataCategory": "City"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "summarizeBy": "none",
+            "dataCategory": "StateOrProvince"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_geolocation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"/dim_geolocation.csv\"),[Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{ \"zip_code_prefix\", Int64.Type }, { \"latitude\", type number }, { \"longitude\", type number }, { \"canonical_city\", type text }, { \"state\", type text }})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_orders",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_unique_id",
+            "dataType": "string",
+            "sourceColumn": "customer_unique_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_date_id",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date_id",
+            "formatString": "yyyy-mm-dd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_purchase_timestamp",
+            "dataType": "dateTime",
+            "sourceColumn": "order_purchase_timestamp",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_approved_at",
+            "dataType": "dateTime",
+            "sourceColumn": "order_approved_at",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_delivered_carrier_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_delivered_carrier_date",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_delivered_customer_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_delivered_customer_date",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_estimated_delivery_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_estimated_delivery_date",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dispatch_lead_time_days",
+            "dataType": "double",
+            "sourceColumn": "dispatch_lead_time_days",
+            "formatString": "0.0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "delivery_duration_days",
+            "dataType": "double",
+            "sourceColumn": "delivery_duration_days",
+            "formatString": "0.0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "estimated_duration_days",
+            "dataType": "double",
+            "sourceColumn": "estimated_duration_days",
+            "formatString": "0.0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "delay_days",
+            "dataType": "double",
+            "sourceColumn": "delay_days",
+            "formatString": "0.0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "is_delayed",
+            "dataType": "int64",
+            "sourceColumn": "is_delayed",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "items_count",
+            "dataType": "int64",
+            "sourceColumn": "items_count",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "distinct_products_count",
+            "dataType": "int64",
+            "sourceColumn": "distinct_products_count",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "total_items_value",
+            "dataType": "double",
+            "sourceColumn": "total_items_value",
+            "formatString": "\"R$\"\\ #,0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "total_freight_value",
+            "dataType": "double",
+            "sourceColumn": "total_freight_value",
+            "formatString": "\"R$\"\\ #,0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "total_order_value",
+            "dataType": "double",
+            "sourceColumn": "total_order_value",
+            "formatString": "\"R$\"\\ #,0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "total_payment_value",
+            "dataType": "double",
+            "sourceColumn": "total_payment_value",
+            "formatString": "\"R$\"\\ #,0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "primary_payment_type",
+            "dataType": "string",
+            "sourceColumn": "primary_payment_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_installments",
+            "dataType": "int64",
+            "sourceColumn": "payment_installments",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "review_score",
+            "dataType": "double",
+            "sourceColumn": "review_score",
+            "formatString": "0.00",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "has_review_comment",
+            "dataType": "int64",
+            "sourceColumn": "has_review_comment",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"/fact_orders.csv\"),[Delimiter=\",\", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{ \"order_id\", type text }, { \"customer_id\", type text }, { \"customer_unique_id\", type text }, { \"order_date_id\", type date }, { \"order_status\", type text }, { \"order_purchase_timestamp\", type datetime }, { \"order_approved_at\", type datetime }, { \"order_delivered_carrier_date\", type datetime }, { \"order_delivered_customer_date\", type datetime }, { \"order_estimated_delivery_date\", type datetime }, { \"dispatch_lead_time_days\", type number }, { \"delivery_duration_days\", type number }, { \"estimated_duration_days\", type number }, { \"delay_days\", type number }, { \"is_delayed\", Int64.Type }, { \"items_count\", Int64.Type }, { \"distinct_products_count\", Int64.Type }, { \"total_items_value\", type number }, { \"total_freight_value\", type number }, { \"total_order_value\", type number }, { \"total_payment_value\", type number }, { \"primary_payment_type\", type text }, { \"payment_installments\", Int64.Type }, { \"review_score\", type number }, { \"has_review_comment\", Int64.Type }})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_order_items",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_item_id",
+            "dataType": "int64",
+            "sourceColumn": "order_item_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_unique_id",
+            "dataType": "string",
+            "sourceColumn": "customer_unique_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_date_id",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date_id",
+            "formatString": "yyyy-mm-dd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "shipping_limit_date",
+            "dataType": "dateTime",
+            "sourceColumn": "shipping_limit_date",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "item_price",
+            "dataType": "double",
+            "sourceColumn": "item_price",
+            "formatString": "\"R$\"\\ #,0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "item_freight",
+            "dataType": "double",
+            "sourceColumn": "item_freight",
+            "formatString": "\"R$\"\\ #,0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "item_total_value",
+            "dataType": "double",
+            "sourceColumn": "item_total_value",
+            "formatString": "\"R$\"\\ #,0.00",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_order_items",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"/fact_order_items.csv\"),[Delimiter=\",\", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{ \"order_id\", type text }, { \"order_item_id\", Int64.Type }, { \"product_id\", type text }, { \"seller_id\", type text }, { \"customer_unique_id\", type text }, { \"order_date_id\", type date }, { \"order_status\", type text }, { \"shipping_limit_date\", type datetime }, { \"item_price\", type number }, { \"item_freight\", type number }, { \"item_total_value\", type number }})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "RowNumber",
+            "dataType": "int64",
+            "sourceColumn": "RowNumber",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromRecords({[RowNumber = 1]}),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(Source,{{\"RowNumber\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Revenue",
+            "expression": "SUM(fact_orders[total_order_value])",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Total Gross Merchandise Value (GMV) including item price and freight."
+          },
+          {
+            "name": "Item Sales GMV",
+            "expression": "SUM(fact_orders[total_items_value])",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Net catalog item merchandise value excluding freight charges."
+          },
+          {
+            "name": "Freight Invoiced",
+            "expression": "SUM(fact_orders[total_freight_value])",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Total freight and shipping revenue charged to customers."
+          },
+          {
+            "name": "Freight Burden %",
+            "expression": "DIVIDE([Freight Invoiced], [Total Revenue], 0)",
+            "formatString": "0.0%",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Percentage of total gross revenue accounted for by freight costs (Olist avg ~17.3%)."
+          },
+          {
+            "name": "Total Orders Placed",
+            "expression": "DISTINCTCOUNT(fact_orders[order_id])",
+            "formatString": "#,0",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Total distinct order transactions placed across the platform."
+          },
+          {
+            "name": "Delivered Orders",
+            "expression": "CALCULATE(DISTINCTCOUNT(fact_orders[order_id]), fact_orders[order_status] = \"delivered\")",
+            "formatString": "#,0",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Total distinct orders successfully fulfilled and delivered to customers (96,478 orders)."
+          },
+          {
+            "name": "Order Fulfillment Rate %",
+            "expression": "DIVIDE([Delivered Orders], [Total Orders Placed], 0)",
+            "formatString": "0.0%",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Percentage of placed orders successfully delivered (97.0% overall fulfillment rate)."
+          },
+          {
+            "name": "Total Customers",
+            "expression": "DISTINCTCOUNT(fact_orders[customer_unique_id])",
+            "formatString": "#,0",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Distinct physical customers who transacted in the selected period."
+          },
+          {
+            "name": "Average Order Value (AOV)",
+            "expression": "DIVIDE([Total Revenue], [Total Orders Placed], 0)",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Average gross spend per order transaction (R$ 159.83 across delivered orders)."
+          },
+          {
+            "name": "Average Basket Size",
+            "expression": "DIVIDE(SUM(fact_orders[items_count]), [Total Orders Placed], 0)",
+            "formatString": "0.00",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Average number of physical product items contained in each order (1.14 items/order)."
+          },
+          {
+            "name": "Total Items Sold",
+            "expression": "SUM(fact_orders[items_count])",
+            "formatString": "#,0",
+            "displayFolder": "01_Core_KPIs",
+            "description": "Aggregate count of items purchased across all orders."
+          },
+          {
+            "name": "Revenue Previous Month",
+            "expression": "CALCULATE([Total Revenue], DATEADD(dim_dates[date_id], -1, MONTH))",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "02_Sales_and_Time_Intelligence",
+            "description": "Gross revenue generated in the prior calendar month."
+          },
+          {
+            "name": "Revenue MoM Growth %",
+            "expression": "VAR CurrentRev = [Total Revenue]\nVAR PrevRev = [Revenue Previous Month]\nRETURN\nIF(\n    ISBLANK(PrevRev) || PrevRev = 0,\n    BLANK(),\n    DIVIDE(CurrentRev - PrevRev, PrevRev, 0)\n)",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "02_Sales_and_Time_Intelligence",
+            "description": "Month-over-Month percentage change in gross revenue."
+          },
+          {
+            "name": "Orders Previous Month",
+            "expression": "CALCULATE([Total Orders Placed], DATEADD(dim_dates[date_id], -1, MONTH))",
+            "formatString": "#,0",
+            "displayFolder": "02_Sales_and_Time_Intelligence",
+            "description": "Order transaction volume in the preceding calendar month."
+          },
+          {
+            "name": "Orders MoM Growth %",
+            "expression": "VAR CurrentOrders = [Total Orders Placed]\nVAR PrevOrders = [Orders Previous Month]\nRETURN\nIF(\n    ISBLANK(PrevOrders) || PrevOrders = 0,\n    BLANK(),\n    DIVIDE(CurrentOrders - PrevOrders, PrevOrders, 0)\n)",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "02_Sales_and_Time_Intelligence",
+            "description": "Month-over-Month percentage change in transaction volume."
+          },
+          {
+            "name": "Cumulative Revenue Running Total",
+            "expression": "CALCULATE(\n    [Total Revenue],\n    FILTER(\n        ALL(dim_dates[date_id]),\n        dim_dates[date_id] <= MAX(dim_dates[date_id])\n    )\n)",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "02_Sales_and_Time_Intelligence",
+            "description": "Cumulative running total gross merchandise value from platform inception."
+          },
+          {
+            "name": "Credit Card Revenue Share %",
+            "expression": "DIVIDE(\n    CALCULATE([Total Revenue], fact_orders[primary_payment_type] = \"credit_card\"),\n    [Total Revenue],\n    0\n)",
+            "formatString": "0.0%",
+            "displayFolder": "02_Sales_and_Time_Intelligence",
+            "description": "Share of gross revenue settled via credit card financing (dominant 73.9%)."
+          },
+          {
+            "name": "Boleto Revenue Share %",
+            "expression": "DIVIDE(\n    CALCULATE([Total Revenue], fact_orders[primary_payment_type] = \"boleto\"),\n    [Total Revenue],\n    0\n)",
+            "formatString": "0.0%",
+            "displayFolder": "02_Sales_and_Time_Intelligence",
+            "description": "Share of gross revenue settled via Brazilian Boleto Banc\u00e1rio cash voucher (19.0%)."
+          },
+          {
+            "name": "Repeat Customers Count",
+            "expression": "CALCULATE(\n    DISTINCTCOUNT(dim_customers[customer_unique_id]),\n    dim_customers[is_repeat_customer] = 1\n)",
+            "formatString": "#,0",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Total unique physical persons with 2 or more historical purchases (2,997 customers)."
+          },
+          {
+            "name": "Single Purchase Customers Count",
+            "expression": "CALCULATE(\n    DISTINCTCOUNT(dim_customers[customer_unique_id]),\n    dim_customers[is_repeat_customer] = 0\n)",
+            "formatString": "#,0",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Total unique customers with exactly 1 historical purchase (93,099 customers)."
+          },
+          {
+            "name": "Repeat Customer Rate %",
+            "expression": "DIVIDE([Repeat Customers Count], DISTINCTCOUNT(dim_customers[customer_unique_id]), 0)",
+            "formatString": "0.00%",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Platform customer retention rate (3.12% repeat buyer share)."
+          },
+          {
+            "name": "Repeat Customer Revenue",
+            "expression": "CALCULATE(\n    [Total Revenue],\n    dim_customers[is_repeat_customer] = 1\n)",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Gross revenue contributed by returning repeat customers (R$ 950K+)."
+          },
+          {
+            "name": "Repeat Revenue Contribution %",
+            "expression": "DIVIDE([Repeat Customer Revenue], [Total Revenue], 0)",
+            "formatString": "0.0%",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Percentage of total GMV originating from repeat customer accounts (6.16%)."
+          },
+          {
+            "name": "Customer Lifetime Value (Historical)",
+            "expression": "DIVIDE([Total Revenue], [Total Customers], 0)",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Historical realized gross revenue per unique customer account (overall R$ 166.59)."
+          },
+          {
+            "name": "Repeat Customer AOV",
+            "expression": "DIVIDE(\n    CALCULATE([Total Revenue], dim_customers[is_repeat_customer] = 1),\n    CALCULATE([Total Orders Placed], dim_customers[is_repeat_customer] = 1),\n    0\n)",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Average transaction order value for repeat customers (R$ 148.88 per order; R$ 316.92 lifetime spend)."
+          },
+          {
+            "name": "Single Buyer AOV",
+            "expression": "DIVIDE(\n    CALCULATE([Total Revenue], dim_customers[is_repeat_customer] = 0),\n    CALCULATE([Total Orders Placed], dim_customers[is_repeat_customer] = 0),\n    0\n)",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Average transaction order value for one-time buyers (R$ 160.85)."
+          },
+          {
+            "name": "Customer Tenure Days Avg",
+            "expression": "AVERAGE(dim_customers[customer_tenure_days])",
+            "formatString": "0.0",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Average elapsed days between customer first acquisition order and latest order."
+          },
+          {
+            "name": "RFM Recency Days",
+            "expression": "VAR MaxModelDate = CALCULATE(MAX(fact_orders[order_purchase_timestamp]), ALL(fact_orders))\nVAR CustLastOrder = MAX(fact_orders[order_purchase_timestamp])\nRETURN DATEDIFF(CustLastOrder, MaxModelDate, DAY)",
+            "formatString": "#,0",
+            "displayFolder": "03_Customer_Intelligence_RFM",
+            "description": "Days elapsed since the customer's most recent order relative to dataset cutoff (2018-10-17)."
+          },
+          {
+            "name": "Active Product Catalog SKUs",
+            "expression": "DISTINCTCOUNT(fact_order_items[product_id])",
+            "formatString": "#,0",
+            "displayFolder": "04_Product_and_Category",
+            "description": "Distinct product SKUs ordered at least once (32,951 SKUs)."
+          },
+          {
+            "name": "Active Categories Count",
+            "expression": "DISTINCTCOUNT(dim_products[product_category_name_en])",
+            "formatString": "#,0",
+            "displayFolder": "04_Product_and_Category",
+            "description": "Number of active merchant merchandise categories (74 categories)."
+          },
+          {
+            "name": "Category Product GMV",
+            "expression": "SUM(fact_order_items[item_price])",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "04_Product_and_Category",
+            "description": "Gross merchandise value generated by line items in the category."
+          },
+          {
+            "name": "Category GMV Share %",
+            "expression": "DIVIDE(\n    [Category Product GMV],\n    CALCULATE([Category Product GMV], ALL(dim_products)),\n    0\n)",
+            "formatString": "0.0%",
+            "displayFolder": "04_Product_and_Category",
+            "description": "Percentage contribution of category sales to total catalog sales."
+          },
+          {
+            "name": "Avg Item Unit Price",
+            "expression": "AVERAGE(fact_order_items[item_price])",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "04_Product_and_Category",
+            "description": "Average selling price per unit sold (R$ 120.65 across catalog)."
+          },
+          {
+            "name": "Avg Item Freight Value",
+            "expression": "AVERAGE(fact_order_items[item_freight])",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "04_Product_and_Category",
+            "description": "Average freight charged per line item (R$ 19.99 across catalog)."
+          },
+          {
+            "name": "Avg Delivery Duration (Days)",
+            "expression": "AVERAGE(fact_orders[delivery_duration_days])",
+            "formatString": "0.0",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Average transit days from order checkout to customer doorstep (12.52 days overall)."
+          },
+          {
+            "name": "Avg Estimated Duration (Days)",
+            "expression": "AVERAGE(fact_orders[estimated_duration_days])",
+            "formatString": "0.0",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Promised delivery window communicated to customer at checkout (23.74 days overall SLA)."
+          },
+          {
+            "name": "Avg Dispatch Lead Time (Days)",
+            "expression": "AVERAGE(fact_orders[dispatch_lead_time_days])",
+            "formatString": "0.0",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Seller fulfillment time: days from order placement to carrier handover (3.18 days)."
+          },
+          {
+            "name": "Late Delivery Orders Count",
+            "expression": "CALCULATE(\n    DISTINCTCOUNT(fact_orders[order_id]),\n    fact_orders[is_delayed] = 1\n)",
+            "formatString": "#,0",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Total orders delivered past the promised estimated delivery SLA (7,661 delivered orders)."
+          },
+          {
+            "name": "Late Delivery Rate %",
+            "expression": "DIVIDE([Late Delivery Orders Count], [Delivered Orders], 0)",
+            "formatString": "0.0%",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Percentage of delivered orders that violated customer SLA (8.11% delay rate)."
+          },
+          {
+            "name": "On-Time Delivery Rate %",
+            "expression": "1 - [Late Delivery Rate %]",
+            "formatString": "0.0%",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Percentage of delivered orders completed within promised SLA window (91.89%)."
+          },
+          {
+            "name": "Avg Customer Review Rating",
+            "expression": "AVERAGE(fact_orders[review_score])",
+            "formatString": "0.00",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Platform-wide average customer feedback rating on 1-to-5 star scale (4.15 stars)."
+          },
+          {
+            "name": "On-Time Delivery Review Score",
+            "expression": "CALCULATE(\n    AVERAGE(fact_orders[review_score]),\n    fact_orders[is_delayed] = 0\n)",
+            "formatString": "0.00",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Average review rating for orders delivered on or ahead of schedule (4.29 stars)."
+          },
+          {
+            "name": "Delayed Orders Review Score",
+            "expression": "CALCULATE(\n    AVERAGE(fact_orders[review_score]),\n    fact_orders[is_delayed] = 1\n)",
+            "formatString": "0.00",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Average review rating for orders delivered late past promised date (2.57 stars)."
+          },
+          {
+            "name": "Review Score Collapse Gap",
+            "expression": "[On-Time Delivery Review Score] - [Delayed Orders Review Score]",
+            "formatString": "0.00",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Satisfaction penalty associated with logistics delays (-1.72 stars drop; statistically confirmed p < 1e-300)."
+          },
+          {
+            "name": "Active Sellers Count",
+            "expression": "DISTINCTCOUNT(fact_order_items[seller_id])",
+            "formatString": "#,0",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Distinct marketplace merchant accounts with at least one sold item (3,095 sellers)."
+          },
+          {
+            "name": "Avg Revenue Per Seller",
+            "expression": "DIVIDE([Total Revenue], [Active Sellers Count], 0)",
+            "formatString": "\"R$\"\\ #,0.00;(\"R$\"\\ #,0.00);\"R$\"\\ 0.00",
+            "displayFolder": "05_Logistics_and_Sellers",
+            "description": "Average gross merchandise sales fulfilled per active marketplace seller (R$ 4,982.16)."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_orders_dates",
+        "fromTable": "fact_orders",
+        "fromColumn": "order_date_id",
+        "toTable": "dim_dates",
+        "toColumn": "date_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_orders_customers",
+        "fromTable": "fact_orders",
+        "fromColumn": "customer_unique_id",
+        "toTable": "dim_customers",
+        "toColumn": "customer_unique_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_items_orders",
+        "fromTable": "fact_order_items",
+        "fromColumn": "order_id",
+        "toTable": "fact_orders",
+        "toColumn": "order_id",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "rel_items_products",
+        "fromTable": "fact_order_items",
+        "fromColumn": "product_id",
+        "toTable": "dim_products",
+        "toColumn": "product_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_items_sellers",
+        "fromTable": "fact_order_items",
+        "fromColumn": "seller_id",
+        "toTable": "dim_sellers",
+        "toColumn": "seller_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_items_dates_inactive",
+        "fromTable": "fact_order_items",
+        "fromColumn": "order_date_id",
+        "toTable": "dim_dates",
+        "toColumn": "date_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": false
+      },
+      {
+        "name": "rel_customers_geo",
+        "fromTable": "dim_customers",
+        "fromColumn": "zip_code_prefix",
+        "toTable": "dim_geolocation",
+        "toColumn": "zip_code_prefix",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_sellers_geo_inactive",
+        "fromTable": "dim_sellers",
+        "fromColumn": "zip_code_prefix",
+        "toTable": "dim_geolocation",
+        "toColumn": "zip_code_prefix",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": false
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolderPath",
+        "kind": "m",
+        "expression": [
+          "\"C:/Users/priya/OneDrive/Desktop/code/GenAi/Data/data/processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ],
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolderPath\",\"dim_dates\",\"dim_customers\",\"dim_products\",\"dim_sellers\",\"dim_geolocation\",\"fact_orders\",\"fact_order_items\",\"_Measures\"]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,544 @@
+{
+  "config": "{\"version\": \"5.50\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU11\", \"version\": \"5.60\", \"type\": 2}, \"customTheme\": {\"name\": \"ExecutiveNavySlate\", \"version\": \"1.0\", \"type\": 1}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useNewFilterPaneExperience\": true, \"allowChangeFilterTypes\": true, \"useStylableVisualContainerHeader\": true, \"queryLimitOption\": 6, \"exportDataMode\": 1, \"useDefaultAggregateDisplayName\": true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CustomTheme",
+            "path": "BaseThemes/theme.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSection_ExecutiveOverview",
+      "displayName": "1. Executive Overview",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 1000,
+          "width": 1240,
+          "height": 50,
+          "config": "{\"name\": \"vis_20_15_1240_50\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 1000, \"width\": 1240, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'E-Commerce Executive Intelligence Platform | Strategic Performance Overview'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 75,
+          "z": 1000,
+          "width": 195,
+          "height": 80,
+          "config": "{\"name\": \"vis_20_75_195_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 75, \"z\": 1000, \"width\": 195, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Realized GMV'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total_Revenue\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 225,
+          "y": 75,
+          "z": 1000,
+          "width": 195,
+          "height": 80,
+          "config": "{\"name\": \"vis_225_75_195_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 225, \"y\": 75, \"z\": 1000, \"width\": 195, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Delivered Orders'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Delivered_Orders\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 430,
+          "y": 75,
+          "z": 1000,
+          "width": 195,
+          "height": 80,
+          "config": "{\"name\": \"vis_430_75_195_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 75, \"z\": 1000, \"width\": 195, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Unique Customers'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total_Customers\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 635,
+          "y": 75,
+          "z": 1000,
+          "width": 195,
+          "height": 80,
+          "config": "{\"name\": \"vis_635_75_195_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 635, \"y\": 75, \"z\": 1000, \"width\": 195, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average Order Value'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.AOV\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 840,
+          "y": 75,
+          "z": 1000,
+          "width": 195,
+          "height": 80,
+          "config": "{\"name\": \"vis_840_75_195_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 840, \"y\": 75, \"z\": 1000, \"width\": 195, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'On-Time Delivery Rate'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.On_Time_Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1045,
+          "y": 75,
+          "z": 1000,
+          "width": 215,
+          "height": 80,
+          "config": "{\"name\": \"vis_1045_75_215_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1045, \"y\": 75, \"z\": 1000, \"width\": 215, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Customer CSAT Rating'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg_CSAT\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 165,
+          "z": 1000,
+          "width": 750,
+          "height": 310,
+          "config": "{\"name\": \"vis_20_165_750_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 165, \"z\": 1000, \"width\": 750, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly GMV Trajectory & Order Volume Growth (2016 - 2018)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 785,
+          "y": 165,
+          "z": 1000,
+          "width": 475,
+          "height": 310,
+          "config": "{\"name\": \"vis_785_165_475_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 785, \"y\": 165, \"z\": 1000, \"width\": 475, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top 10 Product Categories by Realized GMV (BRL)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 485,
+          "z": 1000,
+          "width": 480,
+          "height": 220,
+          "config": "{\"name\": \"vis_20_485_480_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 485, \"z\": 1000, \"width\": 480, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Regional Revenue Contribution by Brazilian State (Top Markets)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 515,
+          "y": 485,
+          "z": 1000,
+          "width": 380,
+          "height": 220,
+          "config": "{\"name\": \"vis_515_485_380_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 515, \"y\": 485, \"z\": 1000, \"width\": 380, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Order Fulfillment Status Breakdown (Delivered vs Shipped vs Canceled)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 910,
+          "y": 485,
+          "z": 1000,
+          "width": 350,
+          "height": 220,
+          "config": "{\"name\": \"vis_910_485_350_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 910, \"y\": 485, \"z\": 1000, \"width\": 350, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"slicer\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Temporal & Regional Filters (Year, Quarter, State)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection_SalesRevenue",
+      "displayName": "2. Sales & Revenue Analysis",
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 1000,
+          "width": 1240,
+          "height": 50,
+          "config": "{\"name\": \"vis_20_15_1240_50\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 1000, \"width\": 1240, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sales & Revenue Deep-Dive | Unit Economics, Growth & Payment Financing'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_20_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Merchandise GMV'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total_Revenue\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_270_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Net Catalog Item Sales'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Item_Sales\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_520_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Freight Shipping Invoiced'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Freight_Invoiced\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_770_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Freight Burden Ratio'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Freight_Burden\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 75,
+          "z": 1000,
+          "width": 240,
+          "height": 80,
+          "config": "{\"name\": \"vis_1020_75_240_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 75, \"z\": 1000, \"width\": 240, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Credit Card GMV Share'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.CC_Share\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 165,
+          "z": 1000,
+          "width": 620,
+          "height": 310,
+          "config": "{\"name\": \"vis_20_165_620_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 165, \"z\": 1000, \"width\": 620, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"areaChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Net Merchandise Sales vs Freight Invoiced Over Time (BRL)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 655,
+          "y": 165,
+          "z": 1000,
+          "width": 605,
+          "height": 310,
+          "config": "{\"name\": \"vis_655_165_605_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 655, \"y\": 165, \"z\": 1000, \"width\": 605, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Month-over-Month Gross Revenue Growth Rate (%)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 485,
+          "z": 1000,
+          "width": 380,
+          "height": 220,
+          "config": "{\"name\": \"vis_20_485_380_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 485, \"z\": 1000, \"width\": 380, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Payment Instrument Volume & Revenue Share (Credit Card vs Boleto)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 415,
+          "y": 485,
+          "z": 1000,
+          "width": 450,
+          "height": 220,
+          "config": "{\"name\": \"vis_415_485_450_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 415, \"y\": 485, \"z\": 1000, \"width\": 450, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Installment Financing Adoption vs Average Order Value (AOV)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 880,
+          "y": 485,
+          "z": 1000,
+          "width": 380,
+          "height": 220,
+          "config": "{\"name\": \"vis_880_485_380_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 880, \"y\": 485, \"z\": 1000, \"width\": 380, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cumulative Platform Revenue Progression (R$ 0 to R$ 15.42M)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection_CustomerIntelligence",
+      "displayName": "3. Customer Intelligence",
+      "ordinal": 2,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 1000,
+          "width": 1240,
+          "height": 50,
+          "config": "{\"name\": \"vis_20_15_1240_50\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 1000, \"width\": 1240, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Customer Intelligence | RFM Segmentation, Cohort Retention & Lifetime Value'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_20_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Unique Transacting Customers'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total_Customers\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_270_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repeat Customer Count'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Repeat_Customers\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_520_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repeat Retention Rate'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Repeat_Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_770_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repeat Revenue Share'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Repeat_Rev_Share\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 75,
+          "z": 1000,
+          "width": 240,
+          "height": 80,
+          "config": "{\"name\": \"vis_1020_75_240_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 75, \"z\": 1000, \"width\": 240, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repeat Buyer Lifetime Spend'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Repeat_CLV\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 165,
+          "z": 1000,
+          "width": 640,
+          "height": 310,
+          "config": "{\"name\": \"vis_20_165_640_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 165, \"z\": 1000, \"width\": 640, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Customer Persona Segments: Customer Count vs Revenue Contribution'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 675,
+          "y": 165,
+          "z": 1000,
+          "width": 585,
+          "height": 310,
+          "config": "{\"name\": \"vis_675_165_585_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 675, \"y\": 165, \"z\": 1000, \"width\": 585, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"treemap\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Customer Lifetime Value (CLV) Tiers & Spend Concentration'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 485,
+          "z": 1000,
+          "width": 800,
+          "height": 220,
+          "config": "{\"name\": \"vis_20_485_800_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 485, \"z\": 1000, \"width\": 800, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly Acquisition Cohort Retention Matrix (Index Month 0 to 18)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 835,
+          "y": 485,
+          "z": 1000,
+          "width": 425,
+          "height": 220,
+          "config": "{\"name\": \"vis_835_485_425_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 835, \"y\": 485, \"z\": 1000, \"width\": 425, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repeat Purchase Time Interval (Median Re-order Lag: 29.0 Days)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection_ProductCategory",
+      "displayName": "4. Product & Category Performance",
+      "ordinal": 3,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 1000,
+          "width": 1240,
+          "height": 50,
+          "config": "{\"name\": \"vis_20_15_1240_50\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 1000, \"width\": 1240, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Product & Category Performance | Pareto Revenue Concentration & Unit Economics'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_20_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Catalog SKUs'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active_SKUs\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_270_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Active Categories'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Active_Categories\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_520_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pareto 80% Categories'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Pareto_Categories\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_770_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average Item Price'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg_Price\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 75,
+          "z": 1000,
+          "width": 240,
+          "height": 80,
+          "config": "{\"name\": \"vis_1020_75_240_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 75, \"z\": 1000, \"width\": 240, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average Item Freight'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg_Freight\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 165,
+          "z": 1000,
+          "width": 680,
+          "height": 310,
+          "config": "{\"name\": \"vis_20_165_680_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 165, \"z\": 1000, \"width\": 680, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pareto 80/20 Category Revenue Curve: 17 of 74 Categories Drive 80% GMV'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 715,
+          "y": 165,
+          "z": 1000,
+          "width": 545,
+          "height": 310,
+          "config": "{\"name\": \"vis_715_165_545_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 715, \"y\": 165, \"z\": 1000, \"width\": 545, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top 15 Categories by Order Volume & Catalog Spend'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 485,
+          "z": 1000,
+          "width": 610,
+          "height": 220,
+          "config": "{\"name\": \"vis_20_485_610_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 485, \"z\": 1000, \"width\": 610, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Logistics Friction: Freight-to-Price Ratio vs Product Physical Volume'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 485,
+          "z": 1000,
+          "width": 615,
+          "height": 220,
+          "config": "{\"name\": \"vis_645_485_615_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 645, \"y\": 485, \"z\": 1000, \"width\": 615, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Category Satisfaction Matrix: Average CSAT Rating vs Category GMV'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection_LogisticsSeller",
+      "displayName": "5. Logistics & Seller Performance",
+      "ordinal": 4,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 1000,
+          "width": 1240,
+          "height": 50,
+          "config": "{\"name\": \"vis_20_15_1240_50\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 1000, \"width\": 1240, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Logistics & Seller Performance | Delivery SLAs, Bottlenecks & Rating Impact'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_20_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Transit Delivery Time'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg_Delivery\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_270_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Customer SLA Window'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg_SLA\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_520_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Platform Late Delivery Rate'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Late_Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 75,
+          "z": 1000,
+          "width": 235,
+          "height": 80,
+          "config": "{\"name\": \"vis_770_75_235_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 75, \"z\": 1000, \"width\": 235, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Delayed Order Volume'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Late_Orders\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 75,
+          "z": 1000,
+          "width": 240,
+          "height": 80,
+          "config": "{\"name\": \"vis_1020_75_240_80\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 75, \"z\": 1000, \"width\": 240, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"card\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Late Rating Collapse Gap'\"}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Rating_Collapse\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 165,
+          "z": 1000,
+          "width": 620,
+          "height": 310,
+          "config": "{\"name\": \"vis_20_165_620_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 165, \"z\": 1000, \"width\": 620, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Customer Rating Collapse: On-Time (4.29 \\u2605) vs Delayed Orders (2.57 \\u2605)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 655,
+          "y": 165,
+          "z": 1000,
+          "width": 605,
+          "height": 310,
+          "config": "{\"name\": \"vis_655_165_605_310\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 655, \"y\": 165, \"z\": 1000, \"width\": 605, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Actual Delivery Transit Days vs SLA Promised Delivery by Destination State'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 485,
+          "z": 1000,
+          "width": 610,
+          "height": 220,
+          "config": "{\"name\": \"vis_20_485_610_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 485, \"z\": 1000, \"width\": 610, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Logistics Bottlenecks: State Ranking by Late Delivery Failure Rate (%)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 485,
+          "z": 1000,
+          "width": 615,
+          "height": 220,
+          "config": "{\"name\": \"vis_645_485_615_220\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 645, \"y\": 485, \"z\": 1000, \"width\": 615, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"objects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Merchant Dispatch Speed: Fulfillment Lead Time vs Total Volume Sold'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "name": "All tables",
+      "tables": [
+        {
+          "name": "dim_dates",
+          "node": {
+            "location": {
+              "x": 100,
+              "y": 50
+            },
+            "nodeType": "Table"
+          }
+        },
+        {
+          "name": "dim_customers",
+          "node": {
+            "location": {
+              "x": 450,
+              "y": 50
+            },
+            "nodeType": "Table"
+          }
+        },
+        {
+          "name": "dim_geolocation",
+          "node": {
+            "location": {
+              "x": 800,
+              "y": 50
+            },
+            "nodeType": "Table"
+          }
+        },
+        {
+          "name": "fact_orders",
+          "node": {
+            "location": {
+              "x": 280,
+              "y": 320
+            },
+            "nodeType": "Table"
+          }
+        },
+        {
+          "name": "fact_order_items",
+          "node": {
+            "location": {
+              "x": 650,
+              "y": 320
+            },
+            "nodeType": "Table"
+          }
+        },
+        {
+          "name": "dim_products",
+          "node": {
+            "location": {
+              "x": 980,
+              "y": 320
+            },
+            "nodeType": "Table"
+          }
+        },
+        {
+          "name": "dim_sellers",
+          "node": {
+            "location": {
+              "x": 650,
+              "y": 600
+            },
+            "nodeType": "Table"
+          }
+        },
+        {
+          "name": "_Measures",
+          "node": {
+            "location": {
+              "x": 100,
+              "y": 600
+            },
+            "nodeType": "Table"
+          }
+        }
+      ]
+    }
+  ]
+}
