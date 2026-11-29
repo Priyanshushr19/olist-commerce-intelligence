@@ -24,6 +24,10 @@ data/
 │   ├── fact_orders.parquet / .csv
 │   └── fact_order_items.parquet / .csv
 │
+├── qa/                       # KPI catalog and automated reconciliation test cases
+│   ├── olist_checks.json
+│   └── olist_kpis.tsv
+│
 └── ecommerce.duckdb         # Embedded relational analytical database
 ```
 

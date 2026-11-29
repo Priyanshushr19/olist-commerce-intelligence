@@ -1,0 +1,30 @@
+Metric	Source table(s)	Formula	Filters / interpretation
+Orders placed / orders by status	fact_orders	COUNT(order_id); group by order_status for breakdown	All statuses; selected purchase cohort
+Delivered orders	fact_orders	COUNT(order_id) WHERE order_status = delivered	Delivered subset of cohort
+Canceled orders	fact_orders	COUNT(order_id) WHERE order_status = canceled	All-status cohort restricted to canceled
+Cancellation rate	fact_orders	Canceled orders / all orders placed	Same purchase cohort for numerator and denominator
+Gross Order Value	fact_orders	SUM(total_order_value)	Delivered; includes freight; full qualifying orders
+Monthly Gross Order Value	fact_orders; dim_dates	SUM(total_order_value) by purchase year-month	Delivered; inclusive selected date window; boundary months may be partial
+Merchandise value	fact_orders	SUM(total_items_value)	Delivered; full qualifying orders
+Freight value	fact_orders	SUM(total_freight_value)	Delivered; full qualifying orders
+Recorded payment value	fact_orders	SUM(total_payment_value)	Delivered; separate from Gross Order Value
+Average order value	fact_orders	SUM(total_order_value) / COUNT(order_id)	Delivered; same orders in numerator and denominator
+Attributed item value	fact_order_items; fact_orders; dim_products; dim_sellers	SUM(item_total_value), including item freight; group by category, product or seller as applicable	Delivered orders; matching item lines only; rankings show top 10 by value
+Item lines	fact_order_items; fact_orders	COUNT of matching (order_id, order_item_id) rows	Delivered orders; matching item lines; not a separate quantity measure
+Orders containing item(s)	fact_order_items; fact_orders	COUNT DISTINCT order_id per product, category or seller	Delivered orders; matching item lines; not additive across groups
+Products sold	fact_order_items; fact_orders	COUNT DISTINCT product_id	Delivered orders; matching item lines
+Categories sold	fact_order_items; fact_orders; dim_products	COUNT DISTINCT product_category_name_en	Delivered orders; matching item lines
+Active customers / active customers by state	fact_orders; dim_customers	COUNT DISTINCT customer_unique_id; optionally group by customer_state	Delivered; state from customer dimension, not seller location
+Repeat customers	fact_orders	COUNT customers with at least two qualifying delivered orders	Only orders within the selected dates; lifetime repeat flag not used
+Repeat customer rate	fact_orders	Repeat customers / active customers	Delivered; same filtered purchase cohort
+Average review score	fact_orders	AVG(review_score), excluding null scores	Delivered; keep fractional order-level scores
+Order review score distribution	fact_orders	COUNT(order_id) by non-null review_score	Delivered; fractional values remain separate
+Review coverage	fact_orders	COUNT non-null review_score / delivered orders	Delivered; missing scores in denominator only
+Review comment coverage	fact_orders	SUM(has_review_comment) / delivered orders	Delivered; share of orders with a comment flag
+On-time delivery rate	fact_orders	COUNT(actual calendar date <= estimated calendar date) / eligible deliveries	Delivered with actual delivery timestamp; estimated date always present in extract
+Late delivery rate	fact_orders	COUNT(actual calendar date > estimated calendar date) / eligible deliveries	Delivered with actual delivery timestamp; missing actuals excluded
+Average days late	fact_orders	AVG(actual calendar date minus estimated calendar date) for late orders only	Delivered; actual timestamp required; positive calendar-day differences only
+Average delivery time	fact_orders	AVG(non-null delivery_duration_days)	Delivered; missing durations excluded
+Average dispatch time	fact_orders	AVG(dispatch_lead_time_days WHERE value >= 0)	Delivered; null and negative values excluded
+Missing delivery timestamp	fact_orders	COUNT delivered orders with null order_delivered_customer_date	Data-quality count; excluded from on-time and late rates
+Negative dispatch time	fact_orders	COUNT delivered orders with dispatch_lead_time_days < 0	Data-quality count; excluded from average dispatch time
