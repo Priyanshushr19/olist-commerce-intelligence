@@ -292,7 +292,7 @@ plt.tight_layout()
 plt.savefig(os.path.join(FIG_DIR, "08_cohort_retention_heatmap.png"), dpi=200)
 plt.show()
 """),
-        ("md", """### 5. Historical Customer Lifetime Value (CLV) Analysis
+        ("md", r"""### 5. Historical Customer Lifetime Value (CLV) Analysis
 #### Historical Realized Revenue vs. Predictive Lifetime Value
 - **Historical CLV**: The total cumulative gross revenue spent by a customer to date ($CLV_{hist} = \sum \text{Order Value}$).
 - **Predictive CLV**: In non-contractual, low-retention marketplaces like Olist (<1% monthly retention), predictive models (such as BG/NBD or Gamma-Gamma) must account for high churn velocity ($P(\text{Alive}) \approx 0$ after 6 months of inactivity).

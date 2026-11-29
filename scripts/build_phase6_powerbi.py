@@ -12,7 +12,7 @@ import os
 import json
 from pathlib import Path
 
-WORKSPACE_ROOT = Path("c:/Users/priya/OneDrive/Desktop/code/GenAi/Data").resolve()
+WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
 POWERBI_DIR = WORKSPACE_ROOT / "powerbi"
 DATA_PROCESSED_DIR = WORKSPACE_ROOT / "data" / "processed"
 

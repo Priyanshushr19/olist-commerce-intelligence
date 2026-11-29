@@ -1120,7 +1120,7 @@
         "name": "DataFolderPath",
         "kind": "m",
         "expression": [
-          "\"C:/Users/priya/OneDrive/Desktop/code/GenAi/Data/data/processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+          "\"C:/Users/priya/OneDrive/Desktop/code/GenAi/Data1/data/processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
         ],
         "annotations": [
           {
